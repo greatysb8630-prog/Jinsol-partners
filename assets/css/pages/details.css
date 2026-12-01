@@ -55,6 +55,17 @@
 .process-inline strong,.process-inline span{ display:block; }
 .process-inline span{ margin-top:var(--s2); color:var(--steel); font-size:var(--fs-small); }
 
+/* 자주 묻는 질문 (/contact/#faq) */
+.faq-list{ margin-top:var(--s6); max-width:820px; border-top:1px solid var(--line-firm); }
+.faq-list details{ border-bottom:1px solid var(--line-firm); }
+.faq-list summary{ display:flex; align-items:center; justify-content:space-between; gap:var(--s4);
+  min-height:var(--tap); padding:var(--s4) 0; cursor:pointer; font-weight:700; color:var(--ink); list-style:none; }
+.faq-list summary::-webkit-details-marker{ display:none; }
+.faq-list summary::after{ content:"+"; flex:none; font-size:22px; font-weight:400; color:var(--steel); }
+.faq-list details[open] summary::after{ content:"−"; }
+.faq-list summary:focus-visible{ outline:2px solid var(--signal); outline-offset:4px; }
+.faq-list details p{ padding:0 0 var(--s5); color:var(--steel); max-width:70ch; }
+
 .compact-cta{ display:grid; align-items:center; gap:var(--s6); }
 .compact-cta h2{ margin-top:var(--s2); }
 .compact-cta p{ margin-top:var(--s3); }

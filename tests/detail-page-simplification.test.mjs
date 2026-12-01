@@ -48,7 +48,9 @@ test('도구 페이지는 넓은 상세 사례 레이아웃을 사용한다', as
 test('문의 페이지는 유형별 반복 섹션을 하나로 합친다', async () => {
   const contact = await read('contact/index.html');
 
-  assert.equal(sectionCount(contact), 2);
+  /* 연락처 + 문의 유형(하나로 합친 섹션) + 자주 묻는 질문(2026-12-01 추가) */
+  assert.equal(sectionCount(contact), 3);
+  assert.match(contact, /id="faq"/);
   assert.match(contact, /id="consulting"/);
   assert.match(contact, /id="small-business"/);
   assert.match(contact, /id="education"/);
