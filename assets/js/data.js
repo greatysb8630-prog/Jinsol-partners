@@ -82,8 +82,14 @@
       '</dl></article>';
   }
 
+  /* 사례에 별도 개발기 페이지가 있으면 링크를 붙인다 */
+  function storyLink(t) {
+    if (!t.story) return '';
+    return '<a class="card__link" href="' + esc(t.story.url) + '">' + txt(t.story.label) + ' →</a>';
+  }
+
   function toolDetail(t, index) {
-    return '<article class="case-detail" data-case="' + esc(t.id) + '">' +
+    return '<article class="case-detail" id="' + esc(t.id) + '" data-case="' + esc(t.id) + '">' +
       '<div class="case-detail__copy">' +
       '<span class="case-detail__number mono">0' + (index + 1) + '</span>' +
       '<h3>' + txt(t.title) + '</h3>' +
@@ -92,7 +98,7 @@
       '<dt>개선 도구</dt><dd>' + txt(t.tool) + '</dd>' +
       '<dt>검증 방식</dt><dd>' + txt(t.verification) + '</dd>' +
       '<dt>기대 효과</dt><dd>' + txt(t.expectedEffect) + '</dd>' +
-      '</dl></div>' +
+      '</dl>' + storyLink(t) + '</div>' +
       '<figure class="case-detail__media"><img src="' + esc(t.screenshot) +
       '" width="' + esc(t.screenshotWidth) + '" height="' + esc(t.screenshotHeight) +
       '" alt="' + esc(t.screenshotAlt) + '" loading="lazy" decoding="async">' +
@@ -103,7 +109,7 @@
   function toolShowcase(t, index) {
     return '<article class="home-case" data-case="' + esc(t.id) + '">' +
       '<div class="home-case__copy"><span class="home-case__number mono">0' + (index + 1) + '</span>' +
-      '<h3>' + txt(t.title) + '</h3><p>' + txt(t.expectedEffect) + '</p></div>' +
+      '<h3>' + txt(t.title) + '</h3><p>' + txt(t.expectedEffect) + '</p>' + storyLink(t) + '</div>' +
       '<figure class="home-case__media"><img src="' + esc(t.screenshot) +
       '" width="' + esc(t.screenshotWidth) + '" height="' + esc(t.screenshotHeight) +
       '" alt="' + esc(t.screenshotAlt) + '" loading="lazy" decoding="async"></figure>' +

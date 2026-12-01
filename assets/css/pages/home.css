@@ -100,6 +100,7 @@
 .home-case__number{ color:var(--signal); font-size:var(--fs-label); letter-spacing:.16em; }
 .home-case h3{ margin-top:var(--s3); font-size:clamp(28px,3.5vw,42px); }
 .home-case p{ margin-top:var(--s4); }
+.home-case .card__link{ margin-top:var(--s4); color:var(--white); }
 .home-case__media{ overflow:hidden; border:1px solid var(--line-firm); border-radius:var(--radius); background:var(--paper); }
 .home-case__media img{ width:100%; height:auto; }
 .home-work__link{ margin-top:var(--s8); }

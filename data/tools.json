@@ -32,7 +32,11 @@
       "screenshot": "/assets/images/tools/inventory-agent.webp",
       "screenshotAlt": "재고관리 시스템의 KPI, 재고현황, 발주권고 대시보드",
       "screenshotWidth": 1043,
-      "screenshotHeight": 539
+      "screenshotHeight": 539,
+      "story": {
+        "url": "/tools/inventory-agent/",
+        "label": "개발기 보기"
+      }
     },
     {
       "id": "ax-maturity",
