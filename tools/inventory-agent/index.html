@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재고관리 AI 에이전트 개발기 | 진솔파트너스</title>
+<meta name="description" content="ChatGPT 질문 하나에서 시작해 구글 시트와 Apps Script로 만든 재고관리 AI 에이전트의 개발 과정을 13장으로 공개합니다.">
+<link rel="canonical" href="https://jinsolpartners.com/tools/inventory-agent/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="질문 하나로 시작된 재고관리 AI Agent 개발기">
+<meta property="og:description" content="노코드로 구글 시트 위에 구현한 중소기업 실무형 재고관리 에이전트">
+<meta property="og:url" content="https://jinsolpartners.com/tools/inventory-agent/">
+<meta property="og:image" content="https://jinsolpartners.com/assets/images/og-default.png">
+<meta property="og:site_name" content="진솔파트너스 TrueNorth Solution">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap">
+<link rel="stylesheet" href="/assets/css/pages/inventory-story.css?v=7d6ffa84">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": "https://jinsolpartners.com/" },
+        { "@type": "ListItem", "position": 2, "name": "도구와 사례", "item": "https://jinsolpartners.com/tools/" },
+        { "@type": "ListItem", "position": 3, "name": "재고관리 AI 에이전트 개발기", "item": "https://jinsolpartners.com/tools/inventory-agent/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="rotate-hint" id="rotateHint" role="note"><p>발표 슬라이드 형식입니다. 휴대폰을 <b>가로로 돌리면</b> 크게 볼 수 있습니다. · <a href="/tools/#inventory">요약 보기</a></p><button type="button" aria-label="안내 닫기">×</button></div>
+<div id="app">
+  <canvas id="fx" width="1600" height="900"></canvas>
+  <header class="topbar">
+    <a class="brand" href="/tools/" aria-label="진솔파트너스 도구와 사례로 돌아가기">
+      <svg class="brand-mark" viewBox="0 0 40 40"><path d="M4 19 L36 5 L27 35 L19 24 Z" fill="#0071E3"/><path d="M19 24 L36 5 L15 21 Z" fill="#30D158"/><path d="M15 21 L19 24 L17 31 Z" fill="#BF5AF2"/></svg>
+      <div>재고관리 AI Agent 개발기<small>JINSOL PARTNERS · AX STORY</small></div>
+    </a>
+    <div class="chapter-now"><i></i><span id="chapterLabel"></span></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="ovBtn" title="전체 슬라이드 (O)" aria-label="전체 슬라이드">☷</button>
+      <button class="icon-btn" id="fsBtn" title="전체화면 (F)" aria-label="전체화면">⛶</button>
+    </div>
+  </header>
+  <div class="progress"></div>
+
+  <!-- 1 COVER -->
+  <section class="slide" id="s1" data-bg="dark" data-ch="0" data-title="표지">
+    <div class="stars" id="stars"></div>
+    <div class="moon" data-depth="-12"></div>
+    <div class="cover-text">
+      <div class="eyebrow" data-in style="--d:0">AI Agent Development Story</div>
+      <h1 data-split>ChatGPT에게 던진<br>질문 하나로 시작된<br>재고관리 <em>AI Agent</em> 개발기</h1>
+      <p class="sub" data-in style="--d:4">노코드로 구글 시트 위에 구현한<br>중소기업 실무형 재고관리 에이전트</p>
+      <div class="presenter" data-in style="--d:5"><span class="l"></span>발표 <b>변용섭</b> 경영지도사 · 생산/공급망 컨설턴트</div>
+      <button class="replay" id="replay" data-in style="--d:6">질문 하나 다시 던지기 <span>↗</span></button>
+    </div>
+    <div class="scene" id="scene">
+      <div class="orbit a" style="left:110px;top:130px;width:520px;height:520px" data-depth="8"></div>
+      <div class="orbit b" style="left:20px;top:40px;width:700px;height:700px" data-depth="16"></div>
+      <svg class="links" id="links" viewBox="0 0 720 700"></svg>
+      <svg class="path" viewBox="0 0 720 700"><path id="flightPath" d="M350 430 C 420 360, 340 270, 440 240 S 590 160, 640 80" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/></svg>
+      <div class="shock" id="shock"></div>
+      <div class="hub" id="hub" data-depth="-6"><div><span>RESULT</span><b>재고관리<br>AI Agent</b></div></div>
+      <div class="note" id="note" data-depth="-12"><div class="hand" id="noteText"></div></div>
+      <svg class="plane" id="plane" viewBox="0 0 96 72"><path d="M2 38 L94 4 L64 68 L46 44 Z" fill="#fffdf6"/><path d="M46 44 L94 4 L36 40 Z" fill="#dfe6f3"/><path d="M36 40 L46 44 L42 60 Z" fill="#c4cfe4"/></svg>
+      <div class="answer" style="--c:var(--blue);left:150px;top:60px" data-ans data-depth="10"><i>1</i><div>품목·입출고 마스터<small>구글 시트 DB</small></div></div>
+      <div class="answer" style="--c:var(--green);left:430px;top:300px" data-ans data-depth="16"><i>2</i><div>매일 07:00 자동 실행<small>Apps Script 트리거</small></div></div>
+      <div class="answer" style="--c:var(--purple);left:0px;top:520px" data-ans data-depth="12"><i>3</i><div>부족·과잉 판정, 발주 권고<small>Alert Engine</small></div></div>
+      <div class="answer" style="--c:var(--orange);left:400px;top:590px" data-ans data-depth="18"><i>4</i><div>실시간 대시보드<small>웹앱 URL 하나</small></div></div>
+    </div>
+  </section>
+
+  <!-- 2 WHY INVENTORY -->
+  <section class="slide" data-ch="0" data-title="재고는 잠자는 현금">
+    <div class="kw">SLEEPING CASH · SLEEPING CASH · SLEEPING CASH · SLEEPING CASH · </div>
+    <div class="eyebrow" data-in style="--d:0">Why Inventory</div>
+    <h2 data-split>재고는 <em>'잠자는 현금'</em>입니다</h2>
+    <p class="lead" data-in style="--d:3">중소 제조·유통 현장에서 반복적으로 마주치는 재고관리의 현실 — 카드에 마우스를 올려 보세요</p>
+    <div class="flips">
+      <div class="flip" data-tilt data-in style="--d:4;--c:var(--blue)"><div class="flip-in"><div class="face front"><span class="k">PROBLEM 01</span><b>수기 · 엑셀</b><span class="flipme">↻ 마우스를 올리면</span></div><div class="face back"><b>수기 · 엑셀</b><p>재고 데이터 관리 방식<br>실시간 파악 어려움</p></div></div></div>
+      <div class="flip" data-tilt data-in style="--d:5;--c:var(--red)"><div class="flip-in"><div class="face front"><span class="k">PROBLEM 02</span><b>결품 / 과잉</b><span class="flipme">↻ 마우스를 올리면</span></div><div class="face back"><b>결품 / 과잉</b><p>발주 타이밍을 놓쳐<br>매출 손실과 보관비<br>동시 발생</p></div></div></div>
+      <div class="flip" data-tilt data-in style="--d:6;--c:var(--purple)"><div class="flip-in"><div class="face front"><span class="k">PROBLEM 03</span><b>사람 의존</b><span class="flipme">↻ 마우스를 올리면</span></div><div class="face back"><b>사람 의존</b><p>담당자 경험에 의존,<br>퇴사 시 노하우 증발</p></div></div></div>
+      <div class="flip" data-tilt data-in style="--d:7;--c:var(--orange)"><div class="flip-in"><div class="face front"><span class="k">PROBLEM 04</span><b>분석 부재</b><span class="flipme">↻ 마우스를 올리면</span></div><div class="face back"><b>분석 부재</b><p>데이터는 쌓이지만<br>의사결정에 쓰이지 못함</p></div></div></div>
+    </div>
+    <div class="callout question" data-in style="--d:8"><span class="tag">핵심 질문</span><span class="hand" data-type="“비싼 ERP 없이, 우리 회사도 스스로 분석하고 알려주는 재고 시스템을 가질 수 있을까?”"></span></div>
+  </section>
+
+  <!-- 3 FIRST PROMPT (CH1) -->
+  <section class="slide" data-ch="1" data-title="첫 프롬프트" id="s3">
+    <div class="kw">FIRST PROMPT · FIRST PROMPT · FIRST PROMPT · FIRST PROMPT · </div>
+    <div class="two">
+      <div>
+        <div class="eyebrow" data-in style="--d:0">The First Prompt <span class="chip-ch">CHAPTER 1</span></div>
+        <h2 class="s3-title hand" data-split>“이거, 구글 시트로<br>만들 수 있을까?”</h2>
+        <p class="lead" data-in style="--d:4;font-size:26px">거창한 기획서가 아니라,<br>일상 속 짧은 대화 한 줄에서 출발했습니다.</p>
+        <div class="moment" data-in style="--d:5">→ 전문 개발자도, 서버도 없이 —<br>대화만으로 <span class="mark">‘가능성’을 검증한 순간</span></div>
+      </div>
+      <div class="phone" data-tilt data-in style="--d:2">
+        <div class="screen">
+          <div class="app-h">나 · ChatGPT 모바일 앱</div>
+          <div class="bub me" data-b="0">“중소기업에서 쓸 재고관리 에이전트를 구글 시트로 만들 수 있을까? 매일 입·출고 파일을 올리면 자동으로 분석해주면 좋겠어.”</div>
+          <div class="typing" data-b="1"><i></i><i></i><i></i></div>
+          <div class="bub ai" data-b="2"><div class="who-ai"><i>AI</i>ChatGPT</div>충분히 가능합니다. <span class="kw2">Google Sheets를 데이터베이스로</span>, <span class="kw2">Apps Script를 자동화 엔진으로</span> 쓰면 매일 정해진 시각에 파일을 읽어 재고를 갱신하고, 부족·과잉을 분석해 <span class="kw2">알림까지</span> 보낼 수 있어요.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 IDEA → STRUCTURE -->
+  <section class="slide" data-bg="gray" data-ch="1" data-title="질문의 순서">
+    <div class="kw">ASK · NARROW · STRUCTURE · VERIFY · ASK · NARROW · STRUCTURE · VERIFY · </div>
+    <div class="eyebrow" data-in style="--d:0">Idea → Structure</div>
+    <h2 data-split>대화를 거듭하며 <em>요구사항을 구체화</em></h2>
+    <div class="steps" id="steps">
+      <div class="rail"><b></b></div>
+      <div class="step" data-in style="--d:3;--c:var(--blue)"><div class="dot">1</div><div class="card"><div class="verb">묻고</div><div class="q hand">“가능한가?”</div><p>기술적 실현 가능성부터 검증</p></div></div>
+      <div class="step" data-in style="--d:4;--c:var(--green)"><div class="dot">2</div><div class="card"><div class="verb">좁히고</div><div class="q hand">“무엇이 필요하지?”</div><p>품목·입출고·창고·발주<br>데이터 정의</p></div></div>
+      <div class="step" data-in style="--d:5;--c:var(--purple)"><div class="dot">3</div><div class="card"><div class="verb">구조화</div><div class="q hand">“어떻게 흐르지?”</div><p>업로드 → 마스터 반영<br>→ 분석 → 액션</p></div></div>
+      <div class="step" data-in style="--d:6;--c:var(--orange)"><div class="dot">4</div><div class="card"><div class="verb">검증</div><div class="q hand">“실무에 맞나?”</div><p>안전재고·리드타임 등<br>현장 기준 반영</p></div></div>
+    </div>
+    <div class="callout" data-in style="--d:7;margin-top:34px"><span class="tag">KEY</span><span>핵심은 코딩이 아니라 <span style="color:var(--orange)">‘질문의 순서’</span> — 막연한 아이디어가 대화를 통해 실행 가능한 명세로 바뀌었습니다.</span></div>
+  </section>
+
+  <!-- 5 AI TOOL STACK -->
+  <section class="slide" data-ch="1" data-title="AI 도구 스택">
+    <div class="kw">IDEA → BUILD → RUN · IDEA → BUILD → RUN · IDEA → BUILD → RUN · </div>
+    <div class="eyebrow" data-in style="--d:0">AI Tool Stack</div>
+    <h2 data-split>단계마다 <em>가장 잘하는 AI</em>를 골라 썼습니다</h2>
+    <div class="stack" id="stack">
+      <div class="tool card" data-tilt data-in style="--d:3;--c:var(--green)"><span class="st">STEP 1</span><b>ChatGPT</b><small>모바일 앱 · 대화</small><ul><li>아이디어 검증</li><li>요구사항 구조화</li></ul><span class="say hand">“되는지 묻기”</span></div>
+      <div class="tool card mid" data-tilt data-in style="--d:4;--c:var(--orange)"><span class="st">STEP 2</span><b>Claude Code</b><small>AI 코딩 에이전트</small><ul><li>코드 생성 · 디버깅</li><li>문서·가이드 작성</li></ul><span class="say hand">“만들어 달라 하기”</span></div>
+      <div class="tool card" data-tilt data-in style="--d:5;--c:var(--blue)"><span class="st">STEP 3</span><b>Apps Script</b><small>구글 무료 실행환경</small><ul><li>스케줄 트리거</li><li>웹앱 호스팅</li></ul><span class="say hand">“알아서 돌게 하기”</span></div>
+      <span class="arrow" style="left:calc(33.33% - 23px - 12px)">→</span>
+      <span class="arrow" style="left:calc(66.66% - 23px + 12px)">→</span>
+    </div>
+    <div class="point" data-in style="--d:6"><b>Point</b>하나의 만능 AI가 아니라, 아이디어 → 구현 → 운영 단계별 분업이 완성도를 만들었습니다.</div>
+  </section>
+
+  <!-- 6 WHY GOOGLE SHEETS (CH2) -->
+  <section class="slide" data-ch="2" data-title="왜 구글 시트인가">
+    <div class="big-num" data-depth="-16">2</div>
+    <div class="eyebrow" data-in style="--d:0">Why Google Sheets <span class="chip-ch">CHAPTER 2</span></div>
+    <h2 data-split>왜 <em>구글 시트 + Apps Script</em> 인가</h2>
+    <div class="why">
+      <div>
+        <div class="card" data-in style="--d:3"><span class="n">1</span><b>익숙함</b><em>Zero 학습비용</em><p>모든 직원이 이미 쓰는 스프레드시트.<br>별도 교육·설치가 필요 없습니다.</p></div>
+        <div class="card" data-in style="--d:4"><span class="n">2</span><b>무료 자동화</b><em>Apps Script</em><p>구글 계정만 있으면 서버·라이선스 비용 0원으로 스케줄 자동화 구현.</p></div>
+        <div class="zero" data-in style="--d:5"><b><span data-count="0" data-from="9900000">0</span>원</b><span>서버 · 라이선스 비용</span></div>
+      </div>
+      <div data-in style="--d:4">
+        <div class="shot" data-tilt><div class="bar"><i></i><i></i><i></i>Apps Script · 재고관리_Agent</div><img src="/assets/images/tools/inventory-story-apps-script.webp" width="1100" height="701" alt="Apps Script 편집기에서 본 재고관리 Agent 원클릭 설치 스크립트 화면"></div>
+        <p class="shot-cap">실제 Apps Script 편집 화면 — 마우스를 움직여 보세요</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 ARCHITECTURE -->
+  <section class="slide" data-ch="2" data-title="데이터 흐름 구조">
+    <div class="kw">UPLOAD → VALIDATE → UPDATE → ANALYZE → ACT · UPLOAD → VALIDATE → UPDATE → ANALYZE → ACT · </div>
+    <div class="eyebrow" data-in style="--d:0">Architecture</div>
+    <h2 data-split>데이터가 흐르는 <em>폴더 구조</em></h2>
+    <div class="arch" id="arch">
+      <div class="tree" data-in style="--d:3">
+        <div class="root">📁 재고관리_시스템/</div>
+        <div class="it" data-link="3"><span>├─</span><div><b>00_시스템_마스터</b><small>7개 마스터 시트 (DB)</small></div></div>
+        <div class="it" data-link="1"><span>├─</span><div><b>01_업로드_대기</b><small>매일 입·출고 파일 투입</small></div></div>
+        <div class="it" data-link="2"><span>├─</span><div><b>02_처리중 / 03_처리완료</b><small>처리 상태별 자동 이동</small></div></div>
+        <div class="it" data-link="2"><span>├─</span><div><b>04_오류파일</b><small>검증 실패 격리</small></div></div>
+        <div class="it" data-link="5"><span>├─</span><div><b>06_분석_리포트</b><small>일일 리포트 자동 생성</small></div></div>
+        <div class="it" data-link="4"><span>└─</span><div><b>07_시스템설정</b><small>임계값 · 폴더 ID</small></div></div>
+      </div>
+      <div class="flow5">
+        <div class="line"></div><div class="pkt" id="pkt"></div>
+        <div class="f" data-step="1" data-in style="--d:4"><span class="n">1</span><div><b>업로드</b><p>어제 작업한 시트를 폴더에 투입</p></div></div>
+        <div class="f" data-step="2" data-in style="--d:5"><span class="n">2</span><div><b>수집·검증</b><p>Agent가 파일 읽고 데이터 검증</p></div></div>
+        <div class="f" data-step="3" data-in style="--d:6"><span class="n">3</span><div><b>마스터 반영</b><p>재고현황 시트에 입·출고 적용</p></div></div>
+        <div class="f" data-step="4" data-in style="--d:7"><span class="n">4</span><div><b>분석</b><p>안전재고·소진일·발주필요 판정</p></div></div>
+        <div class="f" data-step="5" data-in style="--d:8"><span class="n">5</span><div><b>액션</b><p>알림 로그 + 리포트 + 대시보드</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 DAILY 07:00 -->
+  <section class="slide" data-bg="dark" data-ch="2" data-title="매일 오전 7시">
+    <div class="kw">07:00 AUTO RUN · 07:00 AUTO RUN · 07:00 AUTO RUN · 07:00 AUTO RUN · </div>
+    <div class="eyebrow" data-in style="--d:0">Daily Automation</div>
+    <h2 data-split>사람이 잠든 사이, 매일 <em>오전 7시</em>에 작동</h2>
+    <div class="daily">
+      <div data-in style="--d:3">
+        <div class="digital"><span data-count="7" data-pad="2">00</span><span class="colon">:</span>00</div>
+        <div class="clockrow">
+          <div class="clock" data-depth="-8">
+            <svg viewBox="0 0 300 300"><circle cx="150" cy="150" r="140" fill="none" stroke="#2c2c31" stroke-width="3"/>
+              <circle id="clockArc" cx="150" cy="150" r="140" fill="none" stroke="#30D158" stroke-width="5" stroke-dasharray="880" stroke-dashoffset="880" transform="rotate(-90 150 150)" stroke-linecap="round"/>
+              <g id="ticks"></g>
+              <line id="hourHand" x1="150" y1="150" x2="150" y2="70" stroke="#fff" stroke-width="8" stroke-linecap="round" transform="rotate(210 150 150)"/>
+              <line id="minHand" x1="150" y1="150" x2="150" y2="40" stroke="#30D158" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="150" cy="150" r="10" fill="#30D158"/></svg>
+          </div>
+          <p class="desc"><b>매일 자동 실행<br>(Time Trigger)</b>담당자는 전날 파일을 폴더에 올려두기만 하면 됩니다.</p>
+        </div>
+      </div>
+      <div class="pipe" id="pipe">
+        <div class="p" data-in style="--d:4"><b>파일 수집 &amp; 검증</b><span>입·출고·반품·실사 자동 인식</span><i class="ok">✓</i></div>
+        <div class="p" data-in style="--d:5"><b>재고 마스터 갱신</b><span>품목별 현재고·재고금액 반영</span><i class="ok">✓</i></div>
+        <div class="p" data-in style="--d:6"><b>상태 분석</b><span>위험 / 부족 / 정상 / 과잉 판정</span><i class="ok">✓</i></div>
+        <div class="p" data-in style="--d:7"><b>발주 권고 생성</b><span>공급업체별 권장 발주량 산출</span><i class="ok">✓</i></div>
+        <div class="p" data-in style="--d:8"><b>리포트 &amp; 대시보드</b><span>일일 분석 시트 자동 생성</span><i class="ok">✓</i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 WEB APP (CH3) -->
+  <section class="slide" data-ch="3" data-title="실시간 대시보드">
+    <div class="big-num" data-depth="-16">3</div>
+    <div class="dash-row">
+      <div>
+        <div class="eyebrow" data-in style="--d:0">Web App — Live <span class="chip-ch">CHAPTER 3</span></div>
+        <h2 data-split>URL 하나로 열리는 <em>실시간 대시보드</em></h2>
+      </div>
+    </div>
+    <div class="dash" id="dash" data-in style="--d:3">
+      <div class="bar"><i></i><i></i><i></i><span class="url">script.google.com/macros/s/…/exec — 재고관리 대시보드</span></div>
+      <img src="/assets/images/tools/inventory-story-dashboard.webp" width="1894" height="871" alt="재고관리 대시보드 실제 화면 — 더미 데이터" id="dashImg">
+      <div class="scan"></div>
+      <div class="lens" id="lens"></div>
+      <span class="lens-hint">🔍 마우스를 올려 확대</span>
+    </div>
+  </section>
+
+  <!-- 10 EFFORT -->
+  <section class="slide" data-bg="dark" data-ch="3" data-title="얼마나 걸렸나">
+    <div class="kw">2 DAYS · 0 LINES · 3,000 LINES · 2 DAYS · 0 LINES · 3,000 LINES · </div>
+    <div class="eyebrow" data-in style="--d:0">Effort — By the Numbers</div>
+    <h2 data-split>그래서, <em>얼마나 걸렸을까요?</em></h2>
+    <div class="nums">
+      <div class="numc card" data-tilt data-in style="--d:3;--c:var(--green)"><i class="ring"></i><div class="v"><span data-count="2" data-hit>0</span><small>일</small></div><b>아이디어 →<br>동작 시스템</b><p>주말 이틀, 짬짬이 대화로 완성</p></div>
+      <div class="numc card" data-tilt data-in style="--d:4;--c:var(--red)"><i class="ring"></i><div class="v"><span data-count="0" data-from="500" data-hit>0</span><small>줄</small></div><b>직접 타이핑한<br>코드</b><p>모든 코드는 AI와의 대화로 생성</p></div>
+      <div class="numc card" data-tilt data-in style="--d:5;--c:var(--blue)"><i class="ring"></i><div class="v" style="font-size:78px;letter-spacing:-3px">~<span data-count="3000" data-hit>0</span><small>줄</small></div><b>생성된 코드<br>(10개 파일)</b><p>GS 8개 + HTML 대시보드<br>+ 가이드 문서</p></div>
+      <div class="numc card" data-tilt data-in style="--d:6;--c:var(--purple)"><i class="ring"></i><div class="v">수십<small>회</small></div><b>주고받은<br>대화 프롬프트</b><p>질문 → 생성 → 오류 → 수정의 반복</p></div>
+    </div>
+    <p class="foot">* 본 사례 실측 기준 — 요구 기능과 숙련도에 따라 차이가 있을 수 있습니다</p>
+  </section>
+
+  <!-- 11 BEFORE / AFTER -->
+  <section class="slide" data-bg="gray" data-ch="3" data-title="패키지 vs 자체 구축">
+    <div class="kw">BEFORE / AFTER · BEFORE / AFTER · BEFORE / AFTER · BEFORE / AFTER · </div>
+    <div class="eyebrow" data-in style="--d:0">Before / After</div>
+    <h2 data-split>패키지 도입 vs <em style="color:var(--green)">AI 대화형 자체 구축</em></h2>
+    <div class="cmp">
+      <div class="hd" data-in style="--d:3"><span></span><div class="old">기존 패키지 (ERP/WMS) 도입</div><div class="new">AI 대화형 자체 구축 (본 사례)</div></div>
+      <span class="vs">VS</span>
+      <div class="row" data-in style="--d:4"><span class="k">초기 비용</span><span class="o">수천만원~수억원</span><span class="w">0원 (구글 계정만)</span></div>
+      <div class="row" data-in style="--d:5"><span class="k">구축 기간</span><span class="o">수개월 (요구분석~오픈)</span><span class="w">2일</span></div>
+      <div class="row" data-in style="--d:6"><span class="k">기능 수정</span><span class="o">외주 의뢰 · 추가 비용</span><span class="w">대화로 즉시 수정</span></div>
+      <div class="row" data-in style="--d:7"><span class="k">월 유지비</span><span class="o">라이선스 · 유지보수료</span><span class="w">0원</span></div>
+      <div class="row" data-in style="--d:8"><span class="k">운영 인력</span><span class="o">전담 관리자 필요</span><span class="w">기존 담당자 그대로</span></div>
+    </div>
+    <p class="foot">* 본 사례 기준 비교 — 기업 규모·요구 기능에 따라 달라질 수 있으며, 대규모 통합 업무에는 전문 시스템이 적합합니다</p>
+  </section>
+
+  <!-- 12 INSIGHT (CH4) -->
+  <section class="slide" data-ch="4" data-title="만드는 사람의 정의">
+    <div class="big-num" data-depth="-16">4</div>
+    <div class="eyebrow" data-in style="--d:0">Insight <span class="chip-ch">CHAPTER 4</span></div>
+    <h2 data-split>이제 <em>‘만드는 사람’</em>의 정의가 바뀝니다</h2>
+    <div class="ins">
+      <div class="card" data-tilt data-in style="--d:3;--c:var(--blue)"><b>비개발자도 개발자</b><p>코드를 몰라도, 질문을 잘하면 동작하는 시스템을 만든다.</p><span class="ix">01</span></div>
+      <div class="card" data-tilt data-in style="--d:4;--c:var(--green)"><b>속도의 혁명</b><p>기획→프로토타입이 몇 주에서 이틀로. 즉시 실험·검증 가능.</p><span class="ix">02</span></div>
+      <div class="card" data-tilt data-in style="--d:5;--c:var(--purple)"><b>AI는 페어 파트너</b><p>막힌 지점마다 대화로 디버깅 — 혼자가 아닌 협업 개발.</p><span class="ix">03</span></div>
+    </div>
+    <div class="quote" data-in style="--d:6"><p class="hand" data-split>“중요한 것은 코딩 실력이 아니라, <span class="hl">문제를 구조화하는 질문력</span>이다.”</p></div>
+  </section>
+
+  <!-- 13 THANK YOU -->
+  <section class="slide" data-bg="dark" data-ch="4" data-title="Q & A" id="s13">
+    <div class="stars" id="stars2"></div>
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" data-in style="--d:0">Thank You</div>
+        <h2 data-split>질문 하나가<br><em>시스템</em>이 되었습니다</h2>
+        <button class="qa" data-in style="--d:4">Q &amp; A</button>
+        <div class="sign" data-in style="--d:5"><b>변용섭</b> · 경영지도사 · 생산/공급망 컨설턴트<br>진솔파트너스 대표<br><a href="/">jinsolpartners.com</a> · 010-2665-8630 · greatysb@naver.com</div>
+      </div>
+      <div style="position:relative;--d:3" data-in>
+        <div class="note final" data-depth="-10"><div class="hand" id="finalText"></div></div>
+        <svg class="plane2" viewBox="0 0 96 72" data-depth="20"><path d="M2 38 L94 4 L64 68 L46 44 Z" fill="#fffdf6"/><path d="M46 44 L94 4 L36 40 Z" fill="#dfe6f3"/><path d="M36 40 L46 44 L42 60 Z" fill="#c4cfe4"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <footer class="bottombar">
+    <div class="counter"><b id="cur">01</b> / <span id="tot">13</span></div>
+    <nav class="pager" id="pager" aria-label="슬라이드 이동"></nav>
+    <div class="nav"><button class="icon-btn" id="prev" aria-label="이전">←</button><button class="icon-btn" id="next" aria-label="다음">→</button></div>
+  </footer>
+
+  <div class="wipe" id="wipe"><div class="wp" id="wpA"></div><div class="wp" id="wpB"></div><div class="wnum" id="wnum"><div><b></b><span></span></div></div></div>
+
+  <div class="overview" id="overview" role="dialog" aria-label="전체 슬라이드">
+    <h3>전체 슬라이드 <button class="icon-btn" id="ovClose" aria-label="닫기">×</button></h3>
+    <p class="keys"><b>레이저 포인터</b> <kbd>PageDown</kbd> 다음 · <kbd>PageUp</kbd> 이전 · <kbd>F5</kbd> 처음부터 전체화면 · <kbd>B</kbd> 검은 화면 · <kbd>W</kbd> 흰 화면<br><b>마우스</b> 빈 곳 클릭 다음 · 오른쪽 클릭 이전 · 휠 위/아래 · 측면 버튼(뒤로/앞으로)<br><b>키보드</b> <kbd>←</kbd> <kbd>→</kbd> <kbd>Space</kbd> <kbd>Enter</kbd> 이동 · <kbd>F</kbd> 전체화면 · <kbd>O</kbd> 목록 · <kbd>Esc</kbd> 닫기</p>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+  <div class="blank" id="blank"></div>
+  <div class="cur-ring hide" id="curRing"></div><div class="cur-dot hide" id="curDot"></div>
+</div>
+
+<script src="/assets/js/inventory-story.js?v=503a2bcd"></script>
+</body>
+</html>

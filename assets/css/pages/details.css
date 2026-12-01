@@ -95,6 +95,7 @@
   letter-spacing:.16em;
 }
 .case-detail h3{ margin-top:var(--s3); font-size:clamp(26px,3.2vw,38px); }
+.case-detail .card__link{ margin-top:var(--s4); }
 .case-detail__media{ overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); }
 .case-detail__media img{ display:block; width:100%; height:auto; }
 .case-detail__media figcaption{ padding:var(--s2) var(--s3); color:var(--steel); font-size:var(--fs-micro); }
