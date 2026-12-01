@@ -27,7 +27,9 @@ function categoryOf(block) {
 
 function thumbOf(block) {
   const desc = tag(block, 'description');
-  for (const m of desc.matchAll(/<img[^>]+src=["']([^"']+)["']/g)) {
+  /* 태그 안 첫 번째 src 속성만 본다. 티스토리 이미지의 onerror="this.src='…'"나 data-src는
+     앞이 공백이 아니므로 걸리지 않는다. (탐욕 매칭이면 마지막 this.src를 잡아 썸네일이 빈다) */
+  for (const m of desc.matchAll(/<img\b[^>]*?\ssrc=["']([^"']+)["']/g)) {
     const src = m[1];
     if (src.startsWith('https://') && !/YOUR_TISTORY_URL|no-image/.test(src)) return decode(src);
   }

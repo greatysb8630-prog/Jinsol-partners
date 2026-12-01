@@ -42,6 +42,17 @@ test('대표 이미지는 본문의 첫 https 이미지이고 자리표시 주�
   assert.equal(items[1].thumb, '');
 });
 
+/* 티스토리 에디터로 올린 이미지는 <img> 안에 onerror="this.src='//…no-image…'"가 함께 들어 있다.
+   2026-11-30 글에서 이 뒤쪽 this.src를 잡아 대표 이미지가 비는 문제가 있었다. */
+test('티스토리 이미지 블록에서는 onerror의 this.src가 아니라 실제 src를 대표 이미지로 쓴다', () => {
+  const cover = 'https://blog.kakaocdn.net/dn/rwXgH/dJMcaandmyD/WiecSfA7mbW1KlOGAXZs90/img.jpg';
+  const block = `<figure class="imageblock alignCenter"><span data-url="${cover}"><img src="${cover}" srcset="https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=x" onerror="this.onerror=null; this.src='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png'; this.srcset='//t1.daumcdn.net/tistory_admin/static/images/no-image-v1.png';" alt="표지" loading="lazy"></span></figure><p>본문</p><img style="width:100%" src="https://images.example.com/later.jpg">`;
+  const escaped = block.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const xml = `<rss><item><title>표지 글</title><link>${base}/entry/cover</link><description>${escaped}</description><category>자동화도구</category><pubDate>Mon, 30 Nov 2026 09:00:00 +0900</pubDate></item></rss>`;
+  const [post] = parseFeed(xml);
+  assert.equal(post.thumb, cover);
+});
+
 test('한국 시간 기준 날짜를 쓴다 (UTC로는 전날인 월요일 오전)', () => {
   const [first] = parseFeed(item({ title: 't', link: `${base}/entry/x`, pub: 'Mon, 19 Oct 2026 08:36:30 +0900', category: 'a' }));
   assert.equal(first.date, '2026-10-19');
