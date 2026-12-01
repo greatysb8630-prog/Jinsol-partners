@@ -24,11 +24,17 @@ test('모든 페이지가 압축된 나침반 브랜드 이미지를 사용한�
   }
 });
 
-test('홈페이지가 승인된 6단계 흐름을 제공한다', async () => {
+test('홈페이지가 승인된 7단계 흐름을 제공한다', async () => {
   const html = await read('index.html');
   const main = html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? '';
 
-  assert.equal((main.match(/<section\b/g) ?? []).length, 6);
+  /* 2026-12-01 개편 기획서 v2: 도구 사례 다음에 "일하는 방식과 원칙" 섹션 추가 */
+  assert.equal((main.match(/<section\b/g) ?? []).length, 7);
+  assert.match(main, /id="work"[\s\S]*id="way"[\s\S]*id="insights"/);
+  const way = main.match(/<section[^>]*id="way"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.match(way, /AI는 제안하고,<br>결정은 사람이 합니다/);
+  assert.equal((way.match(/class="home-way__no/g) ?? []).length, 4);
+  assert.equal((way.match(/<li><strong>/g) ?? []).length, 3);
   assert.match(main, /반복 업무는 줄이고,[\s\S]*현장은 스스로 움직이게/);
   assert.equal((main.match(/class="home-screen-stage__image/g) ?? []).length, 3);
   assert.match(main, /현장을 아는 사람이 <span class="hl">AI를<\/span> 다룹니다/);
@@ -57,4 +63,14 @@ test('홈페이지가 중복 설명과 금지 요소를 제거한다', async () 
   assert.doesNotMatch(main.replace(/href="[^"]*"/g, ''), /<form\b|카카오|Resend|TrueNorth/i);
   assert.match(main, /greatysb@naver\.com/);
   assert.match(main, /010-2665-8630/);
+});
+
+test('상담 페이지가 폼 없이 자주 묻는 질문을 제공한다', async () => {
+  const html = await read('contact/index.html');
+  const faq = html.match(/<section[^>]*id="faq"[\s\S]*?<\/section>/)?.[0] ?? '';
+
+  assert.match(faq, /자주 묻는 질문/);
+  assert.equal((faq.match(/<details>/g) ?? []).length, 7);
+  assert.equal((faq.match(/<summary>/g) ?? []).length, 7);
+  assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b/);
 });
